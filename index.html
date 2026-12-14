@@ -2,8 +2,19 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>LogBuch</title>
+<meta name="theme-color" content="#edf1f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LogBuch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="LogBuch">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&amp;display=swap" rel="stylesheet">
@@ -742,7 +753,9 @@ body { overflow: hidden; background: #edf1f3; }
 .zeile { gap: 12px 14px; padding: 10px 0; }
 .zeile:empty { display: none; }
 .zeile > .feld { flex: 1 1 170px; }
-#zeileDatum > .datum-feld { flex: 0 0 calc(60% - 8.4px); min-width: 0; }
+#zeileDatum { flex-wrap: nowrap; }
+#zeileDatum > .datum-feld { flex: 0 0 calc(40% - 5.6px); min-width: 0; }
+#zeileDatum > .feld:not(.datum-feld) { flex: 0 0 calc(60% - 8.4px); min-width: 0; }
 .feldgruppe { grid-template-columns: minmax(110px, 0.65fr) minmax(170px, 1.35fr); gap: 12px; }
 #fachInp { width: 75%; min-width: 0; }
 @media (min-width: 601px) and (max-width: 950px) {
@@ -790,6 +803,9 @@ textarea, #dreiFelder .feld textarea { min-height: 112px; }
 }
 #themenDropdown .dd-opt:hover, #themenDropdown .dd-opt:focus-visible { background: #eef3f8; }
 #themenDropdown .dd-opt:focus-visible { outline: 2px solid #7b8b95; outline-offset: -2px; }
+#themenSucheKopf { width: 100%; }
+#suchWertZeile > .feld:first-child { flex: 5 1 0; min-width: 0; }
+#suchWertZeile > .feld:nth-child(2) { flex: 3 1 0; min-width: 0; }
 @keyframes notenkonferenzBlink {
   0%, 100% { background-color: #fff8e9; border-color: #d7a04a; }
   50% { background-color: #ffedc7; border-color: #e2b568; }
@@ -1089,6 +1105,11 @@ button:not(:disabled):active,
   .entry-panel { border-right: 0; border-bottom: 1px solid #cfd8dd; }
 }
 @media (max-width: 600px) {
+  #zeileDatum { flex-wrap: wrap; }
+  #suchWertZeile > .feld:first-child,
+  #suchWertZeile > .feld:nth-child(2),
+  #zeileDatum > .datum-feld,
+  #zeileDatum > .feld:not(.datum-feld) { flex: 1 1 100%; min-width: 0; }
   .app-header { flex-basis: 191px; min-height: 191px; padding: 8px 6px; gap: 8px; }
   #logoTopLeft { width: 148.75px; height: 148.75px; }
   #appCopyright { gap: 5px; font-size: clamp(9px, 3.2vw, 12px); }
@@ -1110,6 +1131,102 @@ button:not(:disabled):active,
   }
 }
 
+/* ============ iPhone/iPad: Home-Bildschirm-App und Safe Areas ============ */
+html { background: #edf1f3; -webkit-text-size-adjust: 100%; }
+body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+button, .dd-btn, .dd-opt, [role="button"] { touch-action: manipulation; }
+.app-header {
+  flex-basis: calc(223px + env(safe-area-inset-top, 0px));
+  min-height: calc(223px + env(safe-area-inset-top, 0px));
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  padding-right: calc(22px + env(safe-area-inset-right, 0px));
+  padding-left: calc(22px + env(safe-area-inset-left, 0px));
+}
+#meldung {
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  max-width: calc(100vw - 28px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+}
+@media (max-width: 900px) {
+  input[type="text"], input[type="password"], input[type="date"], textarea, select, .dd-btn { font-size: 16px; }
+  .nk-kopf { top: calc(223px + env(safe-area-inset-top, 0px)); }
+  .entry-panel, .results-panel, #topArea.entry-panel, #bottomArea.results-panel {
+    padding-right: calc(22px + env(safe-area-inset-right, 0px));
+    padding-left: calc(22px + env(safe-area-inset-left, 0px));
+  }
+}
+@media (max-width: 600px) {
+  .app-header {
+    flex-basis: calc(191px + env(safe-area-inset-top, 0px));
+    min-height: calc(191px + env(safe-area-inset-top, 0px));
+    padding-top: calc(8px + env(safe-area-inset-top, 0px));
+    padding-right: calc(6px + env(safe-area-inset-right, 0px));
+    padding-left: calc(6px + env(safe-area-inset-left, 0px));
+  }
+  .nk-kopf { top: calc(191px + env(safe-area-inset-top, 0px)); }
+  .entry-panel, .results-panel, #topArea.entry-panel, #bottomArea.results-panel {
+    padding-right: calc(14px + env(safe-area-inset-right, 0px));
+    padding-left: calc(14px + env(safe-area-inset-left, 0px));
+  }
+}
+@media (pointer: coarse) {
+  input[type="text"], input[type="password"], input[type="date"], textarea, select, .dd-btn { font-size: 16px; }
+}
+/* ============ Inhaltsabhaengige, kompakte Formularbreiten ============ */
+/* Die Formularspalte waechst mit ihrem Inhalt, bleibt aber begrenzt.
+   Der Ergebnisbereich erhaelt automatisch den gesamten uebrigen Platz. */
+#mainContent.workspace { grid-template-columns: fit-content(430px) minmax(0, 1fr); }
+#topArea.entry-panel { min-width: 310px; }
+.zeile > .feld { flex: 0 1 auto; width: fit-content; max-width: 100%; }
+.feldgruppe {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px;
+  width: fit-content; max-width: 100%;
+}
+.feldgruppe > .feld { flex: 0 1 auto; width: fit-content; max-width: 100%; }
+#kuerzelInp { width: 8ch; min-width: 8ch; }
+#fachInp { width: 24ch; min-width: 12ch; max-width: 100%; }
+#pwInp { width: 12ch; min-width: 12ch; max-width: 100%; }
+#zeileDatum { flex-wrap: wrap; }
+#zeileDatum > .datum-feld,
+#zeileDatum > .feld:not(.datum-feld) {
+  flex: 0 1 auto; width: fit-content; min-width: 0; max-width: 100%;
+}
+input[type="date"] {
+  width: 14ch; width: fit-content;
+  min-width: 14ch; max-width: 100%;
+}
+.dd { width: fit-content; max-width: 100%; }
+.dd-btn { width: fit-content; min-width: 12ch; max-width: 100%; }
+#themenDropdown, #themenDropdown .dd-btn { width: fit-content; min-width: 22ch; max-width: 100%; }
+#themenDropdown .dd-liste { width: 100%; }
+#suchenNachSel { width: fit-content; min-width: 16ch; max-width: 100%; }
+#suchKriteriumZeile > .feld { flex: 0 1 auto; width: fit-content; }
+#suchWertZeile > .feld:first-child,
+#suchWertZeile > .feld:nth-child(2) {
+  flex: 0 1 auto; width: fit-content; min-width: 0; max-width: 100%;
+}
+#suchWertZeile .dd-btn { min-width: 20ch; }
+#eintragAbInp { width: 14ch; width: fit-content; min-width: 14ch; }
+
+@media (max-width: 900px) {
+  #topArea.entry-panel { width: 100%; min-width: 0; }
+}
+@media (max-width: 600px) {
+  .zeile > .feld,
+  .feldgruppe,
+  .feldgruppe > .feld,
+  #zeileDatum > .datum-feld,
+  #zeileDatum > .feld:not(.datum-feld),
+  #suchKriteriumZeile > .feld,
+  #suchWertZeile > .feld:first-child,
+  #suchWertZeile > .feld:nth-child(2) {
+    flex: 1 1 100%; width: 100%; min-width: 0; max-width: 100%;
+  }
+  .dd, .dd-btn, #suchenNachSel, #fachInp, #kuerzelInp, #pwInp,
+  input[type="date"], #suchWertZeile .dd-btn, #eintragAbInp,
+  #themenDropdown, #themenDropdown .dd-btn {
+    width: 100%; min-width: 0; max-width: 100%;
+  }
+}
 </style>
 </head>
 <body>
@@ -1126,13 +1243,17 @@ button:not(:disabled):active,
   </header>
   <main id="mainContent" class="workspace">
     <section id="topArea" class="entry-panel" aria-labelledby="themaTitel">
-      <div class="panel-header"><h1 id="themaTitel" class="panel-title">Wähle dein Thema</h1></div>
-      <div class="themen-auswahl">
-        <select id="themenAuswahl" class="blinkt" aria-label="Thema auswählen">
-          <option value="">--- bitte w&auml;hlen ---</option>
-          <option value="eingeben">✏️  Daten eingeben</option>
-          <option value="abrufen">🔍  Daten abrufen</option>
-        </select>
+      <div id="themenSucheKopf">
+        <div id="themenBlock">
+          <div class="panel-header"><h1 id="themaTitel" class="panel-title">Wähle dein Thema</h1></div>
+          <div class="themen-auswahl">
+            <select id="themenAuswahl" class="blinkt" aria-label="Thema auswählen">
+              <option value="">--- bitte w&auml;hlen ---</option>
+              <option value="eingeben">✏️  Daten eingeben</option>
+              <option value="abrufen">🔍  Daten abrufen</option>
+            </select>
+          </div>
+        </div>
       </div>
       <p id="themenHinweis" class="versteckt" role="status" aria-live="polite"></p>
       <div id="topContent" class="versteckt">
@@ -3054,7 +3175,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
   const schBox = el('div', {id:'druckSchueler'}, linksBox);
   if (modus === 'schueler'){
     schBox.innerHTML = '<h2>Schüler: ' + suchWert.replace(/</g,'&lt;') +
-                       ' Klasse: ' + aktuelleKlasse + '</h2>';
+                       '<br>Klasse: ' + aktuelleKlasse + '</h2>';
   } else {
     schBox.innerHTML = '<h2>Jetzige Klasse: ' + aktuelleKlasse + '</h2>';
   }
@@ -3130,7 +3251,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
 });
 
 /* ================= Fusszeile: Versions-Kennung (fest, wird beim Anpassen der Datei gesetzt) ================= */
-const VERSION_STAND = '131226-14:58'; /* Format: TTMMJJ-HH:MM; bei jeder HTML-Anpassung aktualisieren */
+const VERSION_STAND = '141226-16:54'; /* Format: TTMMJJ-HH:MM; bei jeder HTML-Anpassung aktualisieren */
 function aktualisiereFusszeile(){
   document.getElementById('appCopyrightName').innerHTML =
     '<span class="logo-copy">©</span> <span class="logo-l">L</span>og<span class="logo-b">B</span>uch';
@@ -3146,6 +3267,18 @@ function aktualisiereFusszeile(){
 document.getElementById('logoTopLeft').src = document.querySelector('link[rel="icon"]').href;
 startThemenAuswahl();
 aktualisiereFusszeile();
+
+/* App-Oberfläche für den Home-Bildschirm bereitstellen. Externe Google-Abfragen
+   und Schülerdaten werden vom Service Worker ausdrücklich nicht gespeichert. */
+const appServiceWorkerErlaubt = location.protocol === 'https:' ||
+  (location.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(location.hostname));
+if ('serviceWorker' in navigator && appServiceWorkerErlaubt){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{
+      // Die Anwendung funktioniert auch ohne Offline-App-Cache vollständig weiter.
+    });
+  });
+}
 </script>
 </body>
 </html>
