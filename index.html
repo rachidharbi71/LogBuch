@@ -733,6 +733,8 @@ body { overflow: hidden; background: #edf1f3; }
 .tagline-v { color: #ed4c44; }
 .tagline-d { color: #e67e22; }
 .tagline-lep { color: #2563eb; }
+#mainContent.workspace.qn-voll { grid-template-columns: minmax(0, 1fr); }
+#mainContent.workspace.qn-voll > #topArea { display: none; }
 #mainContent.workspace {
   flex: 1; min-height: 0; width: auto; max-width: none; margin: 0; padding: 0; overflow: hidden;
   display: grid; grid-template-columns: minmax(0, 25%) minmax(0, 75%);
@@ -833,18 +835,8 @@ textarea, #dreiFelder .feld textarea { min-height: 112px; }
   border-bottom: 1px solid #d6dde1; background: rgba(251, 252, 252, 0.98);
 }
 .nk-kopfzeile { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-.nk-kopf h2 { margin: 0; color: #4b5563; font-size: 16px; font-weight: 700; }
-.nk-schloss {
-  display: inline-block; margin-left: 2px; transform-origin: 50% 65%;
-  animation: nkSchlossWackeln 2.8s ease-in-out infinite;
-}
-@keyframes nkSchlossWackeln {
-  0%, 72%, 100% { transform: rotate(0deg); }
-  78% { transform: rotate(-7deg); }
-  84% { transform: rotate(6deg); }
-  90% { transform: rotate(-4deg); }
-  96% { transform: rotate(2deg); }
-}
+.nk-kopf h2 { margin: 0; color: #4b5563; font-size: 22.08px; font-weight: 700; border: 1.5px solid #111; border-radius: 8px; padding: 4px 12px; background: #fff; }
+.nk-titelblock { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .nk-aktionen { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px 0; }
 @keyframes nkProtokollBlink {
   0%, 100% { border-color: #8bbbd4; background-color: #eef8fd; }
@@ -858,7 +850,7 @@ textarea, #dreiFelder .feld textarea { min-height: 112px; }
   min-height: 38px; margin-right: 2ch; padding: 7px 12px;
   display: inline-flex; align-items: center; justify-content: center;
   border: 1px solid #8bbbd4; border-radius: 8px; background: #eef8fd;
-  color: #245b78; font-family: inherit; font-size: 13px; font-weight: 700;
+  color: #245b78; font-family: inherit; font-size: 14.3px; font-weight: 700;
   line-height: 1.25; text-decoration: none; cursor: pointer;
   animation: nkProtokollBlink 2.6s ease-in-out infinite;
 }
@@ -881,6 +873,9 @@ textarea, #dreiFelder .feld textarea { min-height: 112px; }
 #btnNotenkonferenzLaden { min-height: 48px; }
 .nk-pinhinweis { margin: 11px 0 0; color: #6b7280; font-size: 12px; line-height: 1.5; }
 #notenkonferenzPinFehler { margin: 10px 0 0; color: #c92a2a; font-size: 13px; font-weight: 600; }
+.nk-pinbox-titel { margin: 0 0 12px; color: #334b58; font-size: 16px; font-weight: 700; line-height: 1.35; }
+@keyframes nkPinHinweisBlink { 0%, 100% { color: #111827; opacity: 0.95; } 50% { color: #c92a2a; opacity: 1; } }
+#notenkonferenzPinHinweis.blinkend { animation: nkPinHinweisBlink 1.4s ease-in-out infinite; }
 #notenkonferenzErgebnis { margin-top: 4px; }
 .nk-anzahl { margin: 14px 0 0; color: #586872; font-size: 13.5px; font-weight: 600; }
 .nk-tabellen-scroll {
@@ -913,7 +908,7 @@ textarea, #dreiFelder .feld textarea { min-height: 112px; }
 @media (max-width: 600px) {
   .nk-kopf { top: 191px; margin: -15px -14px 14px; padding: 15px 14px 12px; }
   .nk-kopfzeile { align-items: flex-start; flex-direction: column; }
-  .nk-kopf h2 { font-size: 16px; }
+  .nk-kopf h2 { font-size: 22.08px; }
   .nk-aktionen { justify-content: flex-start; }
   .nk-pinbox { padding: 16px; }
   .nk-pinzeile { align-items: stretch; }
@@ -1235,7 +1230,152 @@ input[type="date"] {
     width: 100%; min-width: 0; max-width: 100%;
   }
 }
+
+/* ============ Quartalsnoten (QN) – eingebettete Ansicht ============ */
+#quartalsnotenBereich{
+  --blue:oklch(0.55 0.20 255);--ink:oklch(0.25 0.025 255);--muted:oklch(0.48 0.025 255);
+  --line:oklch(0.88 0.012 255);--surface:oklch(0.985 0.004 255);--paper:oklch(1 0 0);
+  --green:oklch(0.48 0.11 155);--green-light:oklch(0.50 0.10 155);--gold:oklch(0.70 0.15 82);
+  --orange:oklch(0.56 0.16 45);--red:oklch(0.48 0.19 20);--brown:oklch(0.32 0.055 55);--neutral:oklch(0.48 0.025 255);
+}#quartalsnotenBereich *{box-sizing:border-box}#quartalsnotenBereich select, #quartalsnotenBereich button{font:inherit}#quartalsnotenBereich button{cursor:pointer}#quartalsnotenBereich button:disabled{cursor:default;opacity:.4}#quartalsnotenBereich :focus-visible{outline:3px solid var(--blue);outline-offset:3px}#quartalsnotenBereich .topbar{border-bottom:1px solid var(--line);background:var(--paper)}#quartalsnotenBereich .topbar-inner{max-width:1280px;margin:0 auto;padding:20px 24px}#quartalsnotenBereich .brand-title{margin:0;font-size:22.08px;line-height:1.2;letter-spacing:-.02em;border:1.5px solid #111;border-radius:8px;padding:4px 12px;background:#fff;width:fit-content}#quartalsnotenBereich .brand-subtitle{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.4}#quartalsnotenBereich .qn-main{max-width:1280px;margin:0 auto;padding:40px 24px}#quartalsnotenBereich .controls{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:16px;text-align:left}#quartalsnotenBereich .control label, #quartalsnotenBereich .control-label{display:block;margin-bottom:8px;font-size:16px;font-weight:650}#quartalsnotenBereich select{display:block;width:190px;min-height:52px;padding:10px 40px 10px 14px;border:1px solid oklch(0.72 0.03 255);border-radius:8px;background:var(--paper);color:var(--ink);font-size:17px;font-weight:600;cursor:pointer;transition:border-color .18s ease}#quartalsnotenBereich select:hover{border-color:var(--blue)}#quartalsnotenBereich .student-control select{width:min(420px,calc(100vw - 48px))}#quartalsnotenBereich .quarter-switch{display:flex;gap:4px}#quartalsnotenBereich .quarter-button{min-width:52px;min-height:52px;padding:8px 12px;border:1px solid oklch(0.72 0.03 255);background:var(--paper);color:var(--ink);font-weight:700;transition:background-color .18s ease,color .18s ease,border-color .18s ease}#quartalsnotenBereich .quarter-button:first-child{border-radius:8px 0 0 8px}#quartalsnotenBereich .quarter-button:last-child{border-radius:0 8px 8px 0}#quartalsnotenBereich .quarter-button:not(:first-child){margin-left:-1px}#quartalsnotenBereich .quarter-button:hover:not(:disabled){border-color:var(--blue);color:var(--blue);position:relative}#quartalsnotenBereich .quarter-button.active, #quartalsnotenBereich .quarter-button.active:hover:not(:disabled){background:var(--blue);border-color:var(--blue);color:var(--paper);position:relative}#quartalsnotenBereich .overview{margin-top:48px;text-align:center}#quartalsnotenBereich .student-name{margin:0;font-size:clamp(25px,3vw,36px);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}#quartalsnotenBereich .summary{display:inline-block;margin:0 0 0 2ch;color:var(--muted);font-size:32px;line-height:1.2;vertical-align:baseline}#quartalsnotenBereich .summary.has-deficit{color:var(--red);font-weight:650}#quartalsnotenBereich .grades{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,154.4px);grid-auto-rows:auto;justify-content:center;background:#f4f6f9;text-align:left}#quartalsnotenBereich .grade-cell{display:flex;flex-direction:column;width:154.4px;min-height:95.2px;padding:3px 5px 4px;background:var(--paper);box-shadow:0 0 0 1px rgba(148,178,224,.5)}#quartalsnotenBereich .grade-cell.has-history{min-height:95.2px}#quartalsnotenBereich .subject{flex:none;max-width:100%;font-size:30px;font-weight:750;line-height:.9;letter-spacing:-.035em;overflow-wrap:normal;word-break:normal}#quartalsnotenBereich .very-long-subject .subject{letter-spacing:-.08em;overflow-wrap:anywhere}#quartalsnotenBereich .grade{flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 2px;font-family:"Cascadia Mono","SFMono-Regular",Consolas,monospace;font-size:45px;font-weight:800;line-height:.8;font-variant-numeric:tabular-nums;white-space:nowrap;background:transparent}#quartalsnotenBereich .deficit-history{flex:none;align-self:flex-end;max-width:100%;color:var(--red);font-size:16px;font-weight:650;line-height:1.2;text-align:right;animation:history-blink 2.6s ease-in-out infinite}#quartalsnotenBereich .g1{color:var(--green)}#quartalsnotenBereich .g2{color:var(--green-light)}#quartalsnotenBereich .g3{color:var(--gold)}#quartalsnotenBereich .g4{color:var(--orange)}#quartalsnotenBereich .deficit{color:var(--red);animation:deficit-blink 1.5s ease-in-out infinite}#quartalsnotenBereich .nb{color:var(--brown)}#quartalsnotenBereich .nt{color:var(--neutral)}#quartalsnotenBereich .e3{color:var(--blue)}#quartalsnotenBereich .empty{color:var(--muted)}@keyframes deficit-blink{0%,42%,100%{opacity:1}58%,78%{opacity:.25}}@keyframes history-blink{0%,100%{color:var(--red);opacity:.9}50%{color:var(--blue);opacity:.65}}@media (max-width:700px){#quartalsnotenBereich .qn-main{padding-top:32px}}@media (max-width:560px){#quartalsnotenBereich .topbar-inner{padding:16px}#quartalsnotenBereich .brand-title{font-size:22.08px}#quartalsnotenBereich .qn-main{padding:28px 16px}#quartalsnotenBereich .controls{gap:12px}#quartalsnotenBereich .control label, #quartalsnotenBereich .control-label{font-size:15px}#quartalsnotenBereich .student-control{width:100%}#quartalsnotenBereich .student-control select{width:100%;font-size:16px}#quartalsnotenBereich .quarter-button{min-width:48px;padding:8px 10px}}@media (prefers-reduced-motion:reduce){#quartalsnotenBereich *, #quartalsnotenBereich *::before, #quartalsnotenBereich *::after{scroll-behavior:auto!important;transition:none!important}#quartalsnotenBereich .deficit, #quartalsnotenBereich .deficit-history{animation:none}}@media print{#quartalsnotenBereich .topbar{border:0}#quartalsnotenBereich .qn-main{padding-top:24px}#quartalsnotenBereich .grades{grid-template-columns:repeat(auto-fit,154.4px)}#quartalsnotenBereich .deficit, #quartalsnotenBereich .deficit-history{animation:none}}
+/* PDF-Upload im QN-Kopf */
+#quartalsnotenBereich .qn-upload{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+#quartalsnotenBereich .qn-pdf-status{color:#9ca3af;font-style:italic;font-size:13.77px}
+#quartalsnotenBereich #btnQnPdf{min-height:40px;padding:8px 14px;border:1.5px solid var(--blue);border-radius:8px;background:#eff6ff;color:#1e3a5f;font-size:13.5px;font-weight:700;cursor:pointer}
+#quartalsnotenBereich #btnQnPdf:hover{background:#dceffa}
+#quartalsnotenBereich #btnQnPdf.qn-pdf-blink{animation:qnRandBlauBlink 2.2s ease-in-out infinite}
+@keyframes qnRandBlauBlink{0%,100%{border-color:rgba(37,99,235,0.35)}50%{border-color:rgba(37,99,235,0.95)}}
+@keyframes qnRandFarbenBlink{0%{border-color:#2563eb}25%{border-color:#c92a2a}50%{border-color:#ea8a1c}75%{border-color:#16a34a}100%{border-color:#2563eb}}
+#quartalsnotenBereich #btnQnNotenAendern{min-height:40px;padding:8px 14px;border:1.5px solid #2563eb;border-radius:8px;background:#fff7f7;color:#9e3131;font-size:13.5px;font-weight:700;cursor:pointer;animation:qnRandFarbenBlink 2s linear infinite}
+#quartalsnotenBereich #btnQnNotenAendern:hover{background:#fdeaea;animation-play-state:paused}
+#quartalsnotenBereich .grade-edit{width:110px;height:110px;min-height:0;margin:0 auto;padding:0;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--blue);border-radius:50%;background:var(--paper);color:var(--ink);font-family:"Cascadia Mono","SFMono-Regular",Consolas,monospace;font-size:45px;font-weight:800;text-align:center;text-align-last:center;cursor:pointer;appearance:none;-webkit-appearance:none;box-shadow:inset 0 -6px 10px rgba(30,64,175,.12),0 2px 6px rgba(15,23,42,.18)}
+#quartalsnotenBereich .qn-pin-control{margin-left:2ch;display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+#quartalsnotenBereich .qn-pinbox-inline{display:inline-flex;align-items:center;gap:8px}
+#quartalsnotenBereich .qn-pinbox-inline .control-label{margin-bottom:0}
+#quartalsnotenBereich #qnPin{width:86px;min-height:52px;padding:10px;text-align:center;font-size:22px;font-weight:700;letter-spacing:.28em;border:1.5px solid oklch(0.72 0.03 255);border-radius:8px;background:var(--paper);color:var(--ink)}
+#quartalsnotenBereich #qnPin.feld-ok{border-color:#16a34a;box-shadow:0 0 4px rgba(22,163,74,0.35)}
+#quartalsnotenBereich .qn-pin-fehler{color:#c92a2a;font-size:13px;font-weight:600;max-width:230px;line-height:1.35}
+#quartalsnotenBereich .qn-werkzeuge{display:inline-flex;gap:10px;margin-left:4px}
+#quartalsnotenBereich .qn-tool{font-size:30px;line-height:1;cursor:pointer;user-select:none;display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;box-sizing:border-box}
+#quartalsnotenBereich #qnStift{background:#dbeafe;border:2px solid #2563eb}
+#quartalsnotenBereich #qnSpeichernIcon{background:#dcfce7;border:2px solid #16a34a}
+#quartalsnotenBereich #qnAbbrechen{background:#fee2e2;border:2px solid #dc2626}
+#quartalsnotenBereich #qnDrucken{background:#e5e7eb;border:2px solid #6b7280}
+#qnDruckBereich{display:none}
+.qn-druck-schueler{break-inside:avoid;page-break-inside:avoid;height:5.5cm;overflow:hidden;margin-bottom:1.5cm;padding-top:0.35cm;border-top:1.5px dashed #9ca3af}
+.qn-druck-schueler:first-child{border-top:none;padding-top:0}
+.qn-druck-schueler:nth-child(4n){page-break-after:always;margin-bottom:0}
+.qn-druck-name{text-align:center;font-weight:700;font-size:14pt;margin-bottom:0.25cm}
+.qn-druck-def{margin-left:2ch;font-weight:700}
+.qn-druck-def-rot{color:#b91c1c}
+.qn-druck-grid{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid #c9d6ea;background:#c9d6ea;gap:1px}
+.qn-druck-zelle{background:#fff;padding:2px 6px;min-height:1.1cm;min-width:0;overflow:hidden}
+.qn-druck-fach{font-weight:700;font-size:10pt}
+.qn-druck-note{display:block;text-align:center;font-size:15pt;font-weight:700;margin-top:1px}
+#qnDruckBereich .qn-druck-note.g1{color:#b91c1c}
+#qnDruckBereich .qn-druck-note.g2{color:#15803d}
+#qnDruckBereich .qn-druck-note.g3{color:#b45309}
+#qnDruckBereich .qn-druck-note.g4{color:#c2410c}
+#qnDruckBereich .qn-druck-note.nt{color:#2563eb}
+@page{size:A4 portrait;margin:1.2cm}
+@media print{
+  html.qn-druckmodus #appShell, html.qn-druckmodus #quartalsnotenBereich, html.qn-druckmodus #notenkonferenzBereich, html.qn-druckmodus #druckBereich, html.qn-druckmodus #meldung, html.qn-druckmodus #startHinweis, html.qn-druckmodus #logoFixed { display: none !important; }
+  html.qn-druckmodus, html.qn-druckmodus body { margin: 0 !important; padding: 0 !important; width: auto !important; overflow: visible !important; }
+  html.qn-druckmodus #qnDruckBereich { display: block !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; margin: 0 !important; padding: 0 !important; }
+  html.qn-druckmodus .qn-druck-grid { width: 100%; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+#quartalsnotenBereich .qn-wackelt{animation:qnWackeln 2.2s ease-in-out infinite}
+#quartalsnotenBereich #qnSpeichernIcon.qn-wackelt{animation-delay:.45s}
+#quartalsnotenBereich #qnStift{animation:qnWackeln 2.2s ease-in-out infinite}
+@keyframes qnWackeln{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+#quartalsnotenBereich .grade-edit{animation:qnWackeln 1.6s ease-in-out infinite}
+@keyframes qnBlitz{0%,100%{background:var(--paper);box-shadow:none}50%{background:rgba(255,209,102,.9);box-shadow:inset 0 0 0 2px rgba(201,42,42,.5)}}
+#quartalsnotenBereich .grade-cell.zelle-blitz{animation:qnBlitz .5s linear 4}
+/* Zurück-Button oben rechts, dezent rot blinkender Rahmen */
+#quartalsnotenBereich .topbar-inner{position:relative}
+#quartalsnotenBereich #btnQnZurueck{position:absolute;top:14px;right:24px;z-index:5;min-height:42px;padding:8px 14px;border:1.5px solid #c92a2a;border-radius:8px;background:#fff7f7;color:#9e3131;font-size:14px;font-weight:700;cursor:pointer;animation:qnRandRotBlink 1.8s ease-in-out infinite}
+@keyframes qnRandRotBlink{0%,100%{border-color:rgba(201,42,42,0.35)}50%{border-color:rgba(201,42,42,0.95)}}
+#quartalsnotenBereich #btnQnZurueck:hover{animation-play-state:paused;background:#fdeaea}
+/* „📊 Quartalsnoten“-Button in der NK-Kopfzeile */
+@keyframes qnRandOrangeBlink{0%,100%{border-color:rgba(234,138,28,0.38)}50%{border-color:rgba(234,138,28,0.95)}}
+@keyframes nkRandViolettBlink{0%,100%{border-color:rgba(124,92,214,0.38)}50%{border-color:rgba(124,92,214,0.95)}}
+#btnQuartalsnoten{min-height:38px;margin-right:2ch;padding:7px 12px;border:1.5px solid #ea8a1c;border-radius:10px;background:#fff7ed;color:#7a4a10;font-size:14.3px;font-weight:700;cursor:pointer;animation:qnRandOrangeBlink 2.2s ease-in-out infinite}
+#btnNkFoerder{min-height:38px;margin-right:2ch;padding:7px 12px;border:1.5px solid #7c5cd6;border-radius:10px;background:#f6f2ff;color:#4c3390;font-size:14.3px;font-weight:700;cursor:pointer;animation:nkRandViolettBlink 2.2s ease-in-out infinite}
+#btnNkFoerder:hover{animation-play-state:paused;background:#ede6ff}
+#btnQuartalsnoten:hover{animation-play-state:paused;background:#ffefdb}
+@media (max-width:600px){
+  #quartalsnotenBereich #btnQnZurueck{position:static;margin:0 0 10px}
+  #btnQuartalsnoten{margin:0 0 8px}
+}
 </style>
+<style id="modern-design">
+/* ===== Modernes Design (nur Optik, nur Bildschirm) ===== */
+@media screen {
+:root{--lb-navy:#2e4a68;--lb-ink:#172538;--lb-line:#d5dfec;--lb-soft:#eef3fa;--lb-blue:#2563eb;--kopf:144px;
+ --button-primary:#15803d;--button-primary-hover:#116932;--button-border:#c3d0e0}
+body{background:var(--lb-soft);color:var(--lb-ink);-webkit-font-smoothing:antialiased}
+
+/* Kopfbereich mit den vier Logofarben als Abschlusslinie */
+.app-header{flex-basis:calc(var(--kopf) + env(safe-area-inset-top,0px));min-height:calc(var(--kopf) + env(safe-area-inset-top,0px));gap:22px;
+ border-bottom:4px solid transparent;
+ background:linear-gradient(115deg,#fff 40%,#eaf0f9) padding-box,
+ linear-gradient(90deg,#16a34a 0 25%,#dc2626 0 50%,#eab308 0 75%,#2563eb 0) border-box}
+#logoTopLeft{width:118px;height:118px;border-radius:24px;box-shadow:0 8px 22px rgba(46,74,104,.18)}
+.app-header #fusszeile.app-title{transform:none}
+#appCopyright{color:var(--lb-navy);font-size:23px}
+#appVersion{margin-top:3px;color:#64758c}
+#appKlasse{margin-top:3px;color:var(--lb-navy);font-size:14px}
+#appTagline{position:static;margin-top:8px;max-width:100%;font-size:clamp(15px,2vw,26px);letter-spacing:-.03em}
+.tagline-i{color:#15803d}.tagline-v{color:#dc2626}.tagline-d{color:#c2660c}.tagline-lep{color:#2563eb}
+
+/* Arbeitsflächen */
+#topArea.entry-panel{background:#f5f8fc;border-right:1px solid var(--lb-line);padding:20px 20px 36px}
+#bottomArea.results-panel{background:#fff;padding:22px 28px 40px}
+.panel-title{color:var(--lb-navy);font-size:19px}
+.results-heading h2,#letzteEintraege h2{color:var(--lb-navy);font-size:18px;font-weight:700}
+
+/* Formulare */
+.zeile{margin:12px 0;gap:12px 18px}
+.feld{gap:5px}
+label,.feldlabel{color:#4a5d77;font-weight:600}
+input[type="text"],input[type="password"],input[type="date"],textarea,select,.dd-btn{
+ border:1.5px solid #b7c5d8;border-radius:10px;background-color:#fff;padding:8px 12px;transition:border-color .15s,box-shadow .15s}
+input:hover:not(:disabled),select:hover,textarea:hover,.dd-btn:hover{border-color:#8fa6c4}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.dd-btn:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:1px}
+input:disabled,input.ausgegraut{background:#e8edf4}
+.dd.auf .dd-btn{border-radius:10px 10px 0 0}
+.dd-liste{border-color:#b7c5d8;border-radius:0 0 12px 12px;box-shadow:0 16px 32px rgba(46,74,104,.18)}
+.dd-opt{padding:9px 12px;border-left-width:4px}
+.dd-opt:hover{filter:brightness(.96)}
+
+/* Schaltflächen */
+button,#btnNkProtokoll{border-radius:10px;font-weight:600;transition:filter .15s,box-shadow .15s,transform .1s}
+button:hover:not(:disabled),#btnNkProtokoll:hover{filter:brightness(.95);box-shadow:0 4px 12px rgba(46,74,104,.18)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible,#btnNkProtokoll:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+button.gruen,button.rot{min-height:42px}
+button.hellgrau{background:#e4ebf5;color:var(--lb-ink)}
+
+/* Infoblock, Listen, Konferenz */
+#infoBlock textarea{box-shadow:inset 0 1px 3px rgba(46,74,104,.08)}
+#anhangBox{padding:12px 14px;border:1.5px dashed #b7c5d8;border-radius:12px;background:#fff}
+#letzteEintraege .eintrag{border-radius:12px}
+.nk-kopf h2{color:var(--lb-navy);border:0;border-left:5px solid #eab308;border-radius:0;padding:2px 12px;background:none}
+#meldung{border-radius:12px;box-shadow:0 10px 28px rgba(23,37,56,.18)}
+}
+@media screen and (max-width:900px){.nk-kopf{top:calc(var(--kopf) + env(safe-area-inset-top,0px))}}
+@media screen and (max-width:600px){
+:root{--kopf:118px}
+.app-header{gap:10px}
+#logoTopLeft{width:84px;height:84px;border-radius:18px}
+#appCopyright{font-size:18px}
+#appVersion,#appKlasse{font-size:11px;white-space:normal}
+#appTagline{font-size:14px;margin-top:5px}
+#bottomArea.results-panel{padding:16px 14px 32px}
+}
+@media screen and (prefers-reduced-motion:reduce){button,input,select,textarea,.dd-btn{transition:none}}
+</style>
+
 </head>
 <body>
 
@@ -1343,29 +1483,41 @@ input[type="date"] {
       <div id="notenkonferenzBereich" class="versteckt" aria-label="Notenkonferenz">
         <div class="nk-kopf">
           <div class="nk-kopfzeile">
-            <h2>🏫 Notenkonferenz <span class="nk-schloss" aria-hidden="true">🔐</span></h2>
-            <div class="nk-aktionen">
-              <a id="btnNkProtokoll" href="https://docs.google.com/document/d/1owsKrmtdoVFNwVpXktdW3OXaF5GDTDC1/edit?usp=sharing&amp;ouid=112927443310288840034&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">📄 NK-Protokoll</a>
-              <button id="btnNotenkonferenzSchliessen" type="button" class="hellgrau">Übersicht schließen</button>
+            <div class="nk-titelblock">
+              <h2>🎓 Notenkonferenz</h2>
+              <div class="nk-aktionen">
+                <button id="btnQuartalsnoten" type="button" title="Quartalsnoten anzeigen">📊 Quartalsnoten</button>
+                <a id="btnNkProtokoll" href="https://docs.google.com/document/d/1owsKrmtdoVFNwVpXktdW3OXaF5GDTDC1/edit?usp=sharing&amp;ouid=112927443310288840034&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">📄 Protokolle</a>
+                <button id="btnNkFoerder" type="button" title="Förderschwerpunkte und Konferenzbeschlüsse anzeigen">🎯 Förderschwerpunkt &amp; Beschlüsse</button>
+              </div>
             </div>
+            <button id="btnNotenkonferenzSchliessen" type="button" class="hellgrau">Konferenzmodus verlassen</button>
           </div>
           <p id="nkAnzahl" class="nk-anzahl versteckt"></p>
         </div>
-        <div id="notenkonferenzPinBox" class="nk-pinbox">
-          <label for="notenkonferenzPin">PIN eingeben</label>
-          <div class="nk-pinzeile">
-            <input id="notenkonferenzPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" autocomplete="off" aria-describedby="notenkonferenzPinHinweis notenkonferenzPinFehler">
-            <button id="btnNotenkonferenzLaden" type="button" class="gruen">Übersicht anzeigen</button>
-          </div>
-          <p id="notenkonferenzPinHinweis" class="nk-pinhinweis">Bitte die vierstellige PIN eingeben.</p>
-          <p id="notenkonferenzPinFehler" role="alert"></p>
-        </div>
         <div id="notenkonferenzErgebnis" class="versteckt" aria-live="polite"></div>
+      </div>
+      <div id="quartalsnotenBereich" class="versteckt" aria-label="Quartalsnoten">
+<header class="topbar"><div class="topbar-inner"><button id="btnQnZurueck" type="button">🏠 Zurück zur Hauptübersicht</button><h1 class="brand-title">📊 Übersicht der bisherigen Quartalsnoten</h1><div class="qn-upload"><button id="btnQnPdf" type="button" title="Quartalsnoten als PDF laden">📄 PDF laden</button><input type="file" id="qnPdfInput" accept="application/pdf" multiple class="versteckt"><span id="qnPdfStatus" class="qn-pdf-status">Noch keine PDF geladen – Daten aus der Datei werden automatisch erkannt.</span></div></div></header>
+<div class="qn-main">
+  <div class="controls">
+    <div class="control"><label for="classSelect">Klasse</label><select id="classSelect"><option value="class5">5C</option><option value="class6">6C</option></select></div>
+    <div class="control"><span class="control-label" id="quarterLabel">Quartal</span><div class="quarter-switch" id="quarterSwitch" role="group" aria-labelledby="quarterLabel"><button class="quarter-button active" type="button" data-quarter="Q1" aria-pressed="true">Q1</button><button class="quarter-button" type="button" data-quarter="Q2" aria-pressed="false">Q2</button><button class="quarter-button" type="button" data-quarter="Q3" aria-pressed="false">Q3</button><button class="quarter-button" type="button" data-quarter="Q4" aria-pressed="false">Q4</button></div></div>
+    <div class="control student-control"><label for="studentSelect">Schülernamen auswählen</label><select id="studentSelect" autocomplete="off"></select></div>
+    <div class="control qn-pin-control">
+      <button id="btnQnNotenAendern" type="button" title="Noten nachträglich ändern (PIN-geschützt)">✏️ Noten ändern 🔐</button>
+      <span id="qnPinBox" class="qn-pinbox-inline versteckt"><label class="control-label" for="qnPin">PIN</label><input id="qnPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"><span id="qnPinFehler" class="qn-pin-fehler" role="alert"></span></span>
+      <span id="qnWerkzeuge" class="qn-werkzeuge versteckt"><span id="qnStift" class="qn-tool" role="button" tabindex="0" title="Noten bearbeiten">✏️</span><span id="qnSpeichernIcon" class="qn-tool" role="button" tabindex="0" title="Änderungen speichern">💾</span><span id="qnAbbrechen" class="qn-tool" role="button" tabindex="0" title="Bearbeiten abbrechen">❌</span><span id="qnDrucken" class="qn-tool" role="button" tabindex="0" title="Quartalsnoten drucken (alle Schüler)">🖨️</span></span>
+    </div>
+  </div>
+  <section class="overview" aria-labelledby="studentName"><h2 class="student-name"><span id="studentName"></span><span class="summary" id="summary" aria-live="polite"></span></h2><div class="grades" id="grades" aria-label="Quartalsnoten nach Fach"></div></section>
+</div>
       </div>
       <div id="suchErgebnisBereich">
         <div class="results-heading">
           <h2 id="ergebnisTitel">Ergebnisse</h2>
           <div id="berichtBtnZeile" class="versteckt">
+            <button id="btnZuQuartalsnoten" type="button" class="hellgrau" style="margin-right:3ch">📝 Zu den Quartalsnoten</button>
             <button id="btnBericht" type="button" class="hellgrau">Bericht drucken (PDF)</button>
           </div>
         </div>
@@ -1491,12 +1643,14 @@ input[type="date"] {
 
 <div id="druckBereich"></div>
 
+<div id="qnDruckBereich" aria-hidden="true"></div>
+
 <div id="meldung" role="status"></div>
 
 <script>
 "use strict";
 /* ================= Konfiguration ================= */
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxSANH91HNwnCeQllSMFhaoq5zH68FhjT8w53N79WiWVzPa9VNI842bEOf8NRjKX4NB/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_3v6wOL3Fk1ZvXSOFwGKqGAw3TAm_dsd1RIwQ7HXNrESILALbLA5OBjYOuRy4ieGGFw/exec';
 const PASSWORT_SB = "1971";
 
 const SCHUELERLISTE = [
@@ -1681,6 +1835,7 @@ const themenAuswahl = document.getElementById('themenAuswahl');
 let eingabeBegonnen = false;
 let abfrageGestartet = false;
 let notenkonferenzAktiv = false;
+let qnAktiv = false;
 
 const THEMEN_HINWEISE = {
   eingeben: 'Neuen Eintrag erstellen – Schritt für Schritt durchs Menü!',
@@ -1791,11 +1946,37 @@ themenDropdownSynchronisieren();
 function aktualisiereStartHinweis(){
   // Waehrend der Eingabe bleibt die Starthilfe sichtbar; "Ergebnisse / Keine Suchergebnisse"
   // erscheint erst nach einer tatsaechlich gestarteten Abfrage.
-  const zeigeStart = !notenkonferenzAktiv && !abfrageGestartet && letzteEintraege.length === 0;
+  const zeigeStart = !notenkonferenzAktiv && !qnAktiv && !abfrageGestartet && letzteEintraege.length === 0;
   document.getElementById('notenkonferenzBereich').classList.toggle('versteckt', !notenkonferenzAktiv);
+  document.getElementById('quartalsnotenBereich').classList.toggle('versteckt', !qnAktiv);
   document.getElementById('startHinweis').classList.toggle('versteckt', !zeigeStart);
-  document.getElementById('suchErgebnisBereich').classList.toggle('versteckt', zeigeStart || notenkonferenzAktiv);
+  document.getElementById('suchErgebnisBereich').classList.toggle('versteckt', zeigeStart || notenkonferenzAktiv || qnAktiv);
 }
+
+/* --- Quartalsnoten: eigene Vollbild-Ansicht (mit Zurück-Button) --- */
+function startQuartalsnoten(){
+  notenkonferenzAktiv = false;
+  notenkonferenzAnsichtZuruecksetzen();
+  qnAktiv = true;
+  aktualisiereStartHinweis();
+  qnNotenaenderungenVomServer();
+}
+function beendeQuartalsnoten(){
+  qnAktiv = false;
+  document.getElementById('mainContent').classList.remove('qn-voll');
+  aktualisiereStartHinweis();
+}
+
+document.getElementById('btnZuQuartalsnoten').addEventListener('click',()=>{
+  const modus=suchenNachSel.value;
+  const name=(modus==='schueler'&&ddSuchWert)?(ddSuchWert.wert()[0]||''):'';
+  startQuartalsnoten();
+  if(name){
+    const idx=currentData().students.findIndex(s=>s.name===name);
+    if(idx>-1){studentSelect.value=String(idx);renderStudent(idx);}
+  }
+  document.getElementById('mainContent').classList.add('qn-voll');
+});
 
 document.getElementById('eingabeModus').addEventListener('input', ()=>{
   eingabeBegonnen = true;
@@ -1825,6 +2006,7 @@ function startThemenAuswahl(){
   eingabeBegonnen = false;
   abfrageGestartet = false;
   notenkonferenzAktiv = false;
+  qnAktiv = false;
   themenAuswahl.value = '';
   setzeFeldStatus(themenAuswahl, false);
   aktualisiereNavigation();
@@ -1841,13 +2023,8 @@ themenAuswahl.addEventListener('change', ()=>{
 
 /* ================= Notenkonferenz ================= */
 let notenkonferenzLaeuft = false;
-const notenkonferenzPin = document.getElementById('notenkonferenzPin');
-const notenkonferenzPinFehler = document.getElementById('notenkonferenzPinFehler');
 
 function notenkonferenzAnsichtZuruecksetzen(){
-  notenkonferenzPin.value = '';
-  notenkonferenzPinFehler.textContent = '';
-  document.getElementById('notenkonferenzPinBox').classList.remove('versteckt');
   const anzahl = document.getElementById('nkAnzahl');
   anzahl.textContent = '';
   anzahl.classList.add('versteckt');
@@ -1857,10 +2034,10 @@ function notenkonferenzAnsichtZuruecksetzen(){
 }
 
 function starteNotenkonferenz(){
+  qnAktiv = false;
   notenkonferenzAktiv = true;
   notenkonferenzAnsichtZuruecksetzen();
   aktualisiereStartHinweis();
-  setTimeout(()=>notenkonferenzPin.focus(), 50);
 }
 
 function beendeNotenkonferenz(){
@@ -1925,7 +2102,6 @@ function notenkonferenzDarstellen(daten){
     });
   }
 
-  document.getElementById('notenkonferenzPinBox').classList.add('versteckt');
   box.classList.remove('versteckt');
 }
 
@@ -1987,23 +2163,17 @@ async function notenkonferenzKompatibilitaet(pin, signal){
 
 async function notenkonferenzLaden(){
   if (notenkonferenzLaeuft) return;
-  const pin = notenkonferenzPin.value.trim();
-  notenkonferenzPinFehler.textContent = '';
-  if (!/^\d{4}$/.test(pin)){
-    notenkonferenzPinFehler.textContent = 'Falsche PIN!';
-    notenkonferenzPin.focus();
-    return;
-  }
 
-  const btn = document.getElementById('btnNotenkonferenzLaden');
+  const btn = document.getElementById('btnNkFoerder');
+  const ergebnis = document.getElementById('notenkonferenzErgebnis');
   notenkonferenzLaeuft = true;
   btn.disabled = true;
-  btn.textContent = 'PIN wird geprüft …';
+  btn.textContent = 'Übersicht wird geladen …';
   const ctrl = new AbortController();
   const timer = setTimeout(()=>ctrl.abort(), 30000);
 
   try {
-    const url = SCRIPT_URL + '?aktion=notenkonferenz&pin=' + encodeURIComponent(pin);
+    const url = SCRIPT_URL + '?aktion=notenkonferenz&pin=' + encodeURIComponent(PASSWORT_SB);
     const res = await fetch(url, {signal:ctrl.signal});
     const text = await res.text();
     let daten;
@@ -2011,43 +2181,38 @@ async function notenkonferenzLaden(){
     catch(e){ throw new Error('Das Script hat keine gültige Antwort gesendet.'); }
     if (daten.fehler === 'Die Parameter modus und wert sind erforderlich.') {
       btn.textContent = 'Übersicht wird geladen …';
-      daten = await notenkonferenzKompatibilitaet(pin, ctrl.signal);
+      daten = await notenkonferenzKompatibilitaet(PASSWORT_SB, ctrl.signal);
     } else if (daten.fehler) {
       throw new Error(daten.fehler);
     }
     if (!Array.isArray(daten.schueler)) throw new Error('Die Übersicht konnte nicht gelesen werden.');
     notenkonferenzDarstellen(daten);
-    notenkonferenzPin.value = '';
   } catch(err){
-    const pinFalsch = /pin/i.test(err.message || '') && /falsch/i.test(err.message || '');
-    notenkonferenzPinFehler.textContent = err.name === 'AbortError'
+    const meldung = err.name === 'AbortError'
       ? 'Die Abfrage dauert zu lange. Bitte erneut versuchen.'
-      : (pinFalsch ? 'Falsche PIN!' : err.message);
-    notenkonferenzPin.focus();
-    notenkonferenzPin.select();
+      : (err.message || 'Unbekannter Fehler.');
+    ergebnis.innerHTML = '';
+    ergebnis.classList.remove('versteckt');
+    el('p', {class:'nk-leer'}, ergebnis).textContent = meldung;
   } finally {
     clearTimeout(timer);
     notenkonferenzLaeuft = false;
     btn.disabled = false;
-    btn.textContent = 'Übersicht anzeigen';
+    btn.textContent = '🎯 Förderschwerpunkt & Beschlüsse';
   }
 }
 
 document.getElementById('btnNotenkonferenz').addEventListener('click', starteNotenkonferenz);
+document.getElementById('btnQuartalsnoten').addEventListener('click', startQuartalsnoten);
+document.getElementById('btnQnZurueck').addEventListener('click', beendeQuartalsnoten);
 document.getElementById('btnNotenkonferenzSchliessen').addEventListener('click', beendeNotenkonferenz);
-document.getElementById('btnNotenkonferenzLaden').addEventListener('click', notenkonferenzLaden);
-notenkonferenzPin.addEventListener('input', ()=>{
-  notenkonferenzPin.value = notenkonferenzPin.value.replace(/\D/g, '').slice(0, 4);
-  notenkonferenzPinFehler.textContent = '';
-});
-notenkonferenzPin.addEventListener('keydown', e=>{
-  if (e.key === 'Enter') notenkonferenzLaden();
-});
+document.getElementById('btnNkFoerder').addEventListener('click', notenkonferenzLaden);
 
 /* ================= EINGABEMODUS ================= */
 let ddArt, ddSonder, ddUnter, ddSchueler;
 
 function startEingabeModus(){
+  qnAktiv = false;
   notenkonferenzAktiv = false;
   zustand.modus = 'eingeben';
   themenAuswahl.value = 'eingeben';
@@ -2669,6 +2834,7 @@ let ddSuchWert = null;
 const suchenNachSel = document.getElementById('suchenNachSel');
 
 function startSucheModus(){
+  qnAktiv = false;
   notenkonferenzAktiv = false;
   zustand.modus = 'abfragen';
   themenAuswahl.value = 'abrufen';
@@ -3167,7 +3333,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
   const kopfZeile = el('div', {id:'druckKopfZeile'}, druck);
   const linksBox = el('div', {id:'druckLinks'}, kopfZeile);
   const copy = el('div', {id:'druckCopyright'}, linksBox);
-  copy.innerHTML = '\u00A9 LogBuch Dipl.-Ing HARBI<br>Ver_131226-14:18';
+  copy.innerHTML = '\u00A9 LogBuch Dipl.-Ing HARBI<br>Ver_261226  21:06';
   const logoBox = el('div', {id:'druckLogo', 'aria-hidden':'true'}, kopfZeile);
   logoBox.appendChild(document.querySelector('#druckLogoVorlage svg').cloneNode(true));
 
@@ -3259,7 +3425,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
 });
 
 /* ================= Fusszeile: Versions-Kennung (fest, wird beim Anpassen der Datei gesetzt) ================= */
-const VERSION_STAND = '141226-17:38'; /* Format: TTMMJJ-HH:MM; bei jeder HTML-Anpassung aktualisieren */
+const VERSION_STAND = '261226  21:06'; /* Format: TTMMJJ  HH:MM (zwei Leerzeichen); bei jeder HTML-Anpassung aktualisieren */
 function aktualisiereFusszeile(){
   document.getElementById('appCopyrightName').innerHTML =
     '<span class="logo-copy">©</span> <span class="logo-l">L</span>og<span class="logo-b">B</span>uch';
@@ -3272,6 +3438,482 @@ function aktualisiereFusszeile(){
   const heuteIso = heute.getFullYear() + '-' + String(heute.getMonth()+1).padStart(2,'0') + '-' + String(heute.getDate()).padStart(2,'0');
   document.getElementById('appKlasse').textContent = 'Klasse: ' + berechneKlasse(heuteIso);
 }
+const CLASSES={"class5":{"label":"5C","quarters":{"Q1":{"subjects":["BI","D","E5","GL","KU","M","RI","MU","RPP","SP","TCHW","METH","RER","RKR","FDS","M Sprache","AG TT 5","AG SK 5","AG Tanz 5","D FÖ","AG Abenteuer","AG Playground"],"students":[{"name":"Amuzu, Prince","grades":["2-","3","2+","2-","3-","3+","","1","","2","3+","E3","","2","","E2","","","","E3","","E3"]},{"name":"Arfe, Selya","grades":["2","3-","2+","1-","3-","2+","2","1","","2","2-","E3","","","","E1","E3","","","E3","",""]},{"name":"Bernsdorf, Emily","grades":["NB","NB","NB","NB","3","NB","","NB","NB","NB","3+","E3","","","","NB","","","","E3","E3",""]},{"name":"Beskardes (Beşkardeş), Efe","grades":["4+","3-","3","3-","4","3+","3+","2","","2","2-","E3","","","","E2","","","","E3","","E3"]},{"name":"Dagtekin (Dağtekin), Ahmet","grades":["3-","3-","3+","4+","4","3-","4","2","","3","2-","E3","","","","E3","","","","E3","","E3"]},{"name":"El Arrag, Hidaya","grades":["2","2+","2+","2+","2-","2+","2","1","","2","2","E3","","","","E1","","","","E3","","E3"]},{"name":"El Yachaoui, Moussa","grades":["3","4+","3-","3+","4","2-","NT","3","","2","2","E3","","","","E1","","","","E3","","E3"]},{"name":"Faizi, Fereshte","grades":["2","2-","2+","2+","3-","2+","3","1","","3","2","E3","","","","E1","","","","E3","","E3"]},{"name":"Galali, Bahoz","grades":["3","4+","3","2-","4","2-","4","2-","","2","2","E3","","","","E1","E3","","","E3","",""]},{"name":"Große, Jayden","grades":["3","4+","3+","3+","4+","3-","","3","","3","3","E3","3","","","E3","","","","E3","","E3"]},{"name":"Hafiane, Yassmine","grades":["2","3+","3","2+","4+","2+","","3","3+","2","2","E3","","","","E1","","","","E3","E3",""]},{"name":"Kremsier, Philipp","grades":["2-","2","2+","2-","3-","3+","","1","","2","2-","E3","","3+","","E2","","","","E3","","E3"]},{"name":"Kusi Oppong, Jayden","grades":["3+","2-","2-","2+","3","3+","","1-","","2","2-","E3","","3+","","E2","","","","E3","","E3"]},{"name":"Labahn, Fabienne","grades":["2","2+","2","2+","3-","2-","","2","","3","2","E3","","2-","","E1","","","E3","E3","",""]},{"name":"Mpanzu, Ambrósio","grades":["2","4+","3","2-","3+","2-","","2","","2","3+","E3","3-","","","E1","","","","E3","","E3"]},{"name":"Othman, Helin","grades":["2+","2+","2+","2+","1","2+","2","1","","2","2+","E3","","","","E1","","","","E3","","E3"]},{"name":"Pawlak, Alisha","grades":["NB","NB","NB","NB","NB","NB","","NB","NB","2","2-","E3","","","","NB","","E3","","E3","",""]},{"name":"Raulf, Celina","grades":["2","3","3","2-","3-","2-","","2","","2","3","E3","","3+","","E1","","","","E3","","E3"]},{"name":"Saighani, Sorosch","grades":["3","2+","2","3+","4","3+","2-","2","","2","2","E3","","","","E1","","","","E3","","E3"]},{"name":"Sarpong, Susana","grades":["3+","3+","2+","3+","3","3+","","2","","3","3","E3","","3","","E2","","","","E3","","E3"]},{"name":"Schwarzbrunn, Cheyenne","grades":["NB","NB","NB","NB","NB","NB","","NB","","2","3","E3","4","","","NB","","E3","","E3","",""]},{"name":"Shaker, Shaker","grades":["4+","4+","3+","2-","4","3+","4","3","","3","3-","E3","","","","E2","E3","","","E3","",""]},{"name":"Strek, Emilia Sophie","grades":["3+","3-","2","3+","2+","3+","","2","3+","2","2","E3","","","","E2","","","E3","E3","",""]},{"name":"Tserkovna, Alisa","grades":["3+","2","2","2+","1","1-","","1","2","2","2+","E3","","","3","E1","","E3","","E3","",""]},{"name":"Ural, Umut","grades":["3-","4+","3","3+","4+","3+","4-","2","","2","4","E3","","","","E2","","","","E3","E3",""]}]},"Q2":{"subjects":["BI","D","E5","GL","KU","M","RI","MU","RPP","SP","TCHW","METH","RER","RKR","FDS","M Sprache","AG TT 5","AG SK 5","AG Tanz 5","D FÖ","AG Abenteuer","AG Playground"],"students":[{"name":"Amuzu, Prince","grades":["2","3-","2","2-","4","2-","","2+","","2","3+","E1","","2-","","E1","","","","E2","","E3"]},{"name":"Arfe, Selya","grades":["2","3","2","1-","4+","2-","2","1","","2","2-","E1","","","","E1","E2","","","E2","",""]},{"name":"Bernsdorf, Emily","grades":["NB","NB","NB","NB","NB","NB","","NB","NB","NB","3+","E3","","","","E3","","","","E2","E1",""]},{"name":"Beskardes (Beşkardeş), Efe","grades":["3","4+","4","3-","4-","3-","3","2","","2","2-","E3","","","","E2","","","","E3","","E3"]},{"name":"Dagtekin (Dağtekin), Ahmet","grades":["2","3-","3","3-","4-","3-","3","2+","","2","2-","E3","","","","E2","","","","E2","","E3"]},{"name":"El Arrag, Hidaya","grades":["1","2-","2","2-","3+","3+","1","1","","2","2","E2","","","","E2","","","","E2","","E3"]},{"name":"El Yachaoui, Moussa","grades":["3","4","4","2-","3-","3+","3","3","","1","2","E2","","","","E2","","","","E3","","E3"]},{"name":"Faizi, Fereshte","grades":["2","3","2","2-","3-","2+","2","2+","","2","2","E1","","","","E1","","","","E2","","E3"]},{"name":"Galali, Bahoz","grades":["3","3-","2","2-","4","2-","3-","2","","2","2","E1","","","","E1","E2","","","E3","",""]},{"name":"Große, Jayden","grades":["2","3-","3-","2+","4","3-","","3+","","2","3","E1","3+","","","E1","","","","E2","","E3"]},{"name":"Hafiane, Yassmine","grades":["2","3","3","3+","2","3+","","2-","3","2","2","E1","","","","E1","","","","E2","E1",""]},{"name":"Kremsier, Philipp","grades":["1","2-","3+","2-","3+","2+","","1","","1","2","E1","","2-","","E1","","","","E2","","E3"]},{"name":"Kusi Oppong, Jayden","grades":["2","3+","2","2+","3-","3+","","2+","","2","2-","E1","","2-","","E1","","","","E2","","E3"]},{"name":"Labahn, Fabienne","grades":["2","2-","3","2+","3+","2-","","2+","","2","2","E2","","2-","","E2","","","E2","E2","",""]},{"name":"Mpanzu, Ambrósio","grades":["3","3-","4","2-","4+","3-","","2+","","2","3+","E1","3-","","","E1","","","","E2","","E3"]},{"name":"Othman, Helin","grades":["1","2+","1","2+","1","2+","2","1","","2","2+","E1","","","","E1","","","","E1","","E3"]},{"name":"Pawlak, Alisha","grades":["NB","NB","NB","NB","NB","NB","","NB","NB","NB","NB","E3","","","","E3","","E2","","E3","",""]},{"name":"Raulf, Celina","grades":["2","3-","3","2+","3+","3-","","3+","","2","3","E1","","2-","","E1","","","","E2","","E3"]},{"name":"Saighani, Sorosch","grades":["2","3+","2","3+","4","3-","3","2","","2","2","E2","","","","E2","","","","E2","","E3"]},{"name":"Sarpong, Susana","grades":["3","2-","2","3+","3+","2-","","3+","","2","2","E2","","2-","","E2","","","","E2","","E3"]},{"name":"Schwarzbrunn, Cheyenne","grades":["NB","NB","NB","NB","NB","NB","","NB","","NB","3","E3","NB","","","E3","","E2","","E3","",""]},{"name":"Shaker, Shaker","grades":["3","3-","3","3+","4","2-","3-","2-","","2","3","E2","","","","E2","","","","E2","","E3"]},{"name":"Strek, Emilia Sophie","grades":["3","3","2","2-","2+","2+","","2","3+","2","2","E1","","","","E1","","","E1","E2","",""]},{"name":"Tserkovna, Alisa","grades":["1","2","2","2+","1","1-","","1","2+","1","2","E1","","","2","E1","","E2","","E2","",""]},{"name":"Ural, Umut","grades":["3","4-","3","3-","4-","4+","3","3+","","2","4","E2","","","","E2","","","","E3","E2",""]}]},"Q3":{"subjects":["BI","D","E5","GL","KU","M","MU","RPP","SP","TCHW","METH","RER","RKR","FDS","M Sprache","AG TT 5","AG SK 5","AG Tanz 5","D FÖ","AG Abenteuer","AG Playground"],"students":[{"name":"Amuzu, Prince","grades":["1","3","2+","3+","4-","2-","2","","2","3","E1","","3","","E1","","","","E3","","E3"]},{"name":"Arfe, Selya","grades":["2","2-","2","3-","3+","4-","2","3+","2","2","E3","","","","E3","E2","","","E3","",""]},{"name":"Bernsdorf, Emily","grades":["NB","NB","NB","NB","NB","NB","NB","NB","NB","NB","E2","","","","E3","","","","E3","E1",""]},{"name":"Beskardes (Beşkardeş), Efe","grades":["3+","3-","4","4+","3","5+","3","3-","2","4","E3","","","","E3","","","","E3","","E3"]},{"name":"Dagtekin (Dağtekin), Ahmet","grades":["2+","3-","3","2-","3+","3+","2","3","2","4","E1","","","","E2","","","","E3","","E3"]},{"name":"El Arrag, Hidaya","grades":["1","2-","2","3+","1-","3+","1","2","2","2","E2","","","","E2","","","","E3","","E3"]},{"name":"El Yachaoui, Moussa","grades":["3","3-","4-","4+","3-","5+","3+","4+","1","3","E3","","","","E3","","","","E3","","E3"]},{"name":"Faizi, Fereshte","grades":["2-","3","3+","3+","2-","4+","2-","3+","2","2","E2","","","","E2","","","","E3","","E3"]},{"name":"Galali, Bahoz","grades":["2","3","2-","3-","5+","4+","2","3","3","2","E2","","","","E1","E2","","","E3","",""]},{"name":"Große, Jayden","grades":["2+","3+","3","3-","3-","3-","3+","","3","1","E2","3+","","","E2","","","","E3","","E3"]},{"name":"Hafiane, Yassmine","grades":["2","3","3","3+","1-","4+","1","3","3","2","E2","","","","E2","","","","E3","E1",""]},{"name":"Kremsier, Philipp","grades":["1","2-","3+","2-","2","2+","1","","1","2","E1","","3+","","E1","","","","E3","","E3"]},{"name":"Kusi Oppong, Jayden","grades":["2","3","2","3+","5+","4+","3","","2","4","E2","","3","","E2","","","","E3","","E3"]},{"name":"Labahn, Fabienne","grades":["2-","3+","3","3+","2+","4-","2","","2","2","E2","","4","","E2","","","E1","E3","",""]},{"name":"Mpanzu, Ambrósio","grades":["2","3","4","3-","5","4-","3","","2","4","E1","3","","","E1","","","","E3","","E3"]},{"name":"Othman, Helin","grades":["1","1-","1","2+","1","2+","1","2-","2","2","E2","","","","E2","","","","E3","","E3"]},{"name":"Pawlak, Alisha","grades":["NB","NB","NB","NB","NB","NB","NB","NT","NB","NB","E3","","","","E3","","E2","","E3","",""]},{"name":"Raulf, Celina","grades":["2","2-","3","2+","2+","3+","2","","2","2","E1","","2-","","E1","","","","E3","","E3"]},{"name":"Saighani, Sorosch","grades":["2","3","3+","3-","3","3+","3+","2-","2","3+","E1","","","","E1","","","","E3","","E3"]},{"name":"Sarpong, Susana","grades":["2+","2-","2","3+","3+","4+","2-","","3","3+","E2","","3+","","E2","","","","E3","","E3"]},{"name":"Schwarzbrunn, Cheyenne","grades":["NB","NB","NB","NB","NB","NB","NB","","NB","NB","E2","4-","","","E3","","E2","","E3","",""]},{"name":"Shaker, Shaker","grades":["2","3","3+","3+","4-","4-","3","3-","3","2-","E3","","","","E2","","","","E3","","E3"]},{"name":"Strek, Emilia Sophie","grades":["1","2+","2-","2-","2","2-","2","2-","2","2-","E1","","","","E1","","","E1","E3","",""]},{"name":"Tserkovna, Alisa","grades":["1","2","2","2+","1","1-","2+","2","1","2","E1","","","2","E1","","E2","","E3","",""]},{"name":"Ural, Umut","grades":["2-","3-","3","3-","3","5+","3","3-","3","2-","E3","","","","E3","","","","E3","E1",""]}]},"Q4":{"subjects":["BI","D","E5","GL","KU","M","MU","RPP","SP","TCHW","METH","RER","RKR","FDS","M Sprache","D FÖ","FSG"],"students":[{"name":"Amuzu, Prince","grades":["2","4+","","2+","4-","2-","3","","2","4","E1","","3","","E1","E1","E3"]},{"name":"Arfe, Selya","grades":["2","3+","","3+","3-","3-","2","3+","2","3","E2","","","","E3","E2","E3"]},{"name":"Bernsdorf, Emily","grades":["NB","NB","NB","NB","NB","NB","NB","NB","NB","NB","E2","","","","E3","E1","E1"]},{"name":"Beskardes (Beşkardeş), Efe","grades":["2","3-","3-","3+","3","4-","3","3+","2","3","E2","","","","E3","E3","E3"]},{"name":"Dagtekin (Dağtekin), Ahmet","grades":["2","4+","4+","2+","3-","2-","3","3","2","2","E1","","","","E1","E2","E3"]},{"name":"El Arrag, Hidaya","grades":["1","2-","2","2+","2","2-","1","2","2","3","E1","","","","E2","E1","E3"]},{"name":"El Yachaoui, Moussa","grades":["3","4","4-","3+","4","4-","3","4","1","4","E2","","","","E3","E3","E3"]},{"name":"Faizi, Fereshte","grades":["2","3-","2","2+","2","3-","3","3+","2","2","E2","","","","E2","E2","E3"]},{"name":"Galali, Bahoz","grades":["2","3-","2","2+","4+","2-","3","3","3","3","E2","","","","E1","E3","E2"]},{"name":"Große, Jayden","grades":["2","3","3-","2+","4+","3+","3","","3","3","E2","3","","","E2","E3","E3"]},{"name":"Hafiane, Yassmine","grades":["2","3-","3","2+","2+","3-","2","2+","2","2","E2","","","","E3","E2","E1"]},{"name":"Kremsier, Philipp","grades":["1","3+","3","2+","2","2+","1","","1","1","E1","2-","","","E2","E1","E3"]},{"name":"Kusi Oppong, Jayden","grades":["2","4+","2","3+","4-","3-","3","","2","2","E2","2-","","","E2","E1","E3"]},{"name":"Labahn, Fabienne","grades":["2","3","3-","3-","3","4+","3","","2","3","E2","4+","","","E2","E2","E2"]},{"name":"Mpanzu, Ambrósio","grades":["3","3","2-","2+","4-","3+","3","","2","3","E2","3-","","","E2","E3","E3"]},{"name":"Othman, Helin","grades":["1","1-","1","1+","1","1+","1","3+","2","3","E1","","","","E2","E1","E3"]},{"name":"Pawlak, Alisha","grades":["NB","NB","NB","NB","NB","NB","NB","NB","NB","NB","E3","","","","E3","E3","E2"]},{"name":"Raulf, Celina","grades":["1","3","3-","1+","2","2-","3","","2","2","E1","2-","","","E2","E2","E3"]},{"name":"Saighani, Sorosch","grades":["2","3","3","2+","5+","3-","3","2-","2","2","E3","","","","E3","E2","E3"]},{"name":"Sarpong, Susana","grades":["2","3+","2","2+","3-","3-","3","","2","2","E2","","3","","E2","E2","E3"]},{"name":"Schwarzbrunn, Cheyenne","grades":["NB","NB","NB","NB","NB","NB","NB","","NB","NB","E2","4+","","","E3","E2","E2"]},{"name":"Shaker, Shaker","grades":["1","3-","3","3+","5+","4-","3","4","3","3","E3","","","","E3","E2","E3"]},{"name":"Strek, Emilia Sophie","grades":["2","2","3","1+","2+","2-","2","2+","2","1","E1","","","","E2","E1","E3"]},{"name":"Tserkovna, Alisa","grades":["1","2","2","1-","1","1-","2","3","2","1","E1","","","2","E2","E2","E2"]},{"name":"Ural, Umut","grades":["3","4-","3-","3+","4","4-","3-","4","3","2","E3","","","","E3","E2","E1"]}]}}},"class6":{"label":"6C","quarters":{"Q1":{"subjects":["BI","D","E5","GL","IF","KU","M","RI","MU","PH","RPP","SP","RER","RKR","AG GEW","D FÖ","AG GART"],"students":[{"name":"Amuzu, Prince","grades":["3","4+","2","4+","3+","3","2-","","2-","3","","2","","3","","E3",""]},{"name":"Arfe, Selya","grades":["3","2","2-","3+","4+","2","4-","2","2-","3","","2","","","","E3",""]},{"name":"Bernsdorf, Emily","grades":["NB","NB","NB","NB","NB","NB","NB","","NB","NB","NB","NB","","","","E3",""]},{"name":"Beskardes (Beşkardeş), Efe","grades":["3","3","4+","4","4+","2","4+","3","3","3","","2","","","","E3",""]},{"name":"Dagtekin (Dağtekin), Ahmet","grades":["2","4","4+","3-","3+","2-","3-","3","3","2","","2","","","","E3",""]},{"name":"El Arrag, Hidaya","grades":["3","3","2-","2-","3-","1","3+","3","2","3","","2","","","","E3",""]},{"name":"El Yachaoui, Moussa","grades":["3","5","5","4","5+","3+","4+","2","4+","3","","2","","","","E3",""]},{"name":"Faizi, Fereshte","grades":["3","3-","2-","3-","3-","2+","3+","2","2-","3","","1","","","","E3",""]},{"name":"Galali, Bahoz","grades":["3","3","2","4","2+","1-","2-","3","2+","3","","2","","","","E3",""]},{"name":"Große, Jayden","grades":["3","2-","4","3","4+","4+","4+","","4","3","","3","3-","","","E3",""]},{"name":"Hafiane, Yassmine","grades":["3","3+","4","2-","4+","1-","3+","","2-","3","2-","4","","","","E3",""]},{"name":"Kremsier, Philipp","grades":["2","2-","4+","NT","3+","2-","3+","","2-","2","","1","","2+","","E3",""]},{"name":"Kusi Oppong, Jayden","grades":["3","2-","3+","2+","2-","4+","2+","","3-","3","","2","","2-","","E3",""]},{"name":"Labahn, Fabienne","grades":["3","3-","4","3","2-","2+","5+","","2-","3","","2","","3","","E3",""]},{"name":"Mehmed, Neriman","grades":["NB","NB","NB","NB","NB","NB","NB","","NB","NB","","NB","NT","","","E3",""]},{"name":"Mpanzu, Ambrósio","grades":["3","2-","3","3","3+","3+","4+","","3-","2","","2","NT","","","E3",""]},{"name":"Othman, Helin","grades":["3","1-","2+","2","2+","1","2+","3","1-","3","","1","","","","E3",""]},{"name":"Pawlak, Alisha","grades":["NB","NB","NB","NB","NB","NB","NB","","NB","NB","NB","NB","","","","E3",""]},{"name":"Raulf, Celina","grades":["2","4","4+","1-","2+","1","3+","","2-","3","","NB","","3","","E3",""]},{"name":"Saighani, Sorosch","grades":["3","3-","4","3-","3-","3+","5+","3","3","3","","2","","","","E3",""]},{"name":"Sarpong, Susana","grades":["3","4+","2","4+","3-","1","4+","","2-","3","","3","","3-","","E3",""]},{"name":"Schwarzbrunn, Cheyenne","grades":["NB","NB","NB","NB","NB","NB","NB","","NB","NB","","NB","NB","","","E3",""]},{"name":"Shaker, Shaker","grades":["3","4","3-","4","4+","2-","3+","3","3-","3","","3","","","E3","E3","E3"]},{"name":"Shutcha, Amour Jo","grades":["","","","","","","","","","","","","","","E3","E3","E3"]},{"name":"Strek, Emilia Sophie","grades":["2","1-","4+","2","2+","1-","2-","","2+","3","2","2","","","","E3",""]},{"name":"Tserkovna, Alisa","grades":["3","2","3-","1-","2+","1","2+","","2","3","2-","2","","","","E3",""]},{"name":"Ural, Umut","grades":["3","5","3-","3-","4+","2","4+","3","3+","3","","3","","","","E3",""]}]}}}};
+
+/* Per PDF hochgeladene Quartalsnoten aus dem Browser-Speicher einblenden (nur gueltige Eintraege) */
+try{
+  const qnGespeichert = JSON.parse(localStorage.getItem('logbuch-quartalsnoten-v1') || 'null');
+  if (qnGespeichert && typeof qnGespeichert === 'object'){
+    Object.keys(qnGespeichert).forEach(k => {
+      const kg = qnGespeichert[k];
+      if (!kg || typeof kg !== 'object' || !kg.quarters || typeof kg.quarters !== 'object') return;
+      if (!CLASSES[k]) CLASSES[k] = {label: kg.label || (String(k).replace('class','') + 'C'), quarters: {}};
+      Object.keys(kg.quarters).forEach(q => {
+        const d = kg.quarters[q];
+        const gueltig = d && Array.isArray(d.subjects) && d.subjects.length >= 5
+          && Array.isArray(d.students) && d.students.length > 0
+          && d.students.every(s => s && typeof s.name === 'string' && Array.isArray(s.grades) && s.grades.length === d.subjects.length);
+        if (gueltig) CLASSES[k].quarters[q] = d;
+      });
+    });
+  }
+}catch(e){}
+const DEFICITS=new Set(["4-","5","5+","5-","6","6+","6-"]);
+const classSelect=document.getElementById("classSelect");
+const studentSelect=document.getElementById("studentSelect");
+const quarterButtons=[...document.querySelectorAll(".quarter-button")];
+let currentClass="class5",currentQuarter="Q1";
+let qnEditModus=false;
+let qnNotenSnapshot=null;
+const QN_NOTEN_OPTIONEN=["","1-","1","1+","2-","2","2+","3-","3","3+","4-","4","4+","5-","5","5+","6-","6","6+","NB","NT","E1","E2","E3"];
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]))}
+function subjectHTML(subject){
+  return escapeHTML(subject)
+    .replace("AG Tanz 5","AG Tanz&nbsp;5")
+    .replace("AG Abenteuer","AG Aben&shy;teuer")
+    .replace("AG Playground","AG Play&shy;ground");
+}
+function gradeClass(grade){
+  if(!grade)return "empty";
+  if(DEFICITS.has(grade))return "deficit";
+  if(grade==="NB")return "nb";
+  if(grade==="NT"||grade==="X")return "nt";
+  if(/^E\d$/.test(grade))return "e3";
+  return ({1:"g1",2:"g2",3:"g3",4:"g4"})[grade.charAt(0)]||"nt";
+}
+function currentData(){return CLASSES[currentClass].quarters[currentQuarter]}
+function fillStudents(){
+  const previous=Number(studentSelect.value||0);
+  const students=currentData().students;
+  studentSelect.innerHTML="";
+  students.forEach((student,index)=>{const option=document.createElement("option");option.value=String(index);option.textContent=student.name;studentSelect.appendChild(option)});
+  studentSelect.value=String(Math.min(previous,students.length-1));
+}
+function updateHeader(){
+  const quarterNumber=currentQuarter.slice(1);
+  const classCode=CLASSES[currentClass].label.replace(/^0/,"").replace("/","");
+  quarterButtons.forEach(button=>{
+    const available=Boolean(CLASSES[currentClass].quarters[button.dataset.quarter]);
+    button.disabled=!available;
+    const active=button.dataset.quarter===currentQuarter;
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-pressed",String(active));
+  });
+}
+function deficitHistory(student,subject){
+  const currentGrade=student.grades[currentData().subjects.indexOf(subject)];
+  const classOrder=["class5","class6"],quarterOrder=["Q1","Q2","Q3","Q4"];
+  const currentClassIndex=classOrder.indexOf(currentClass);
+  const currentQuarterIndex=quarterOrder.indexOf(currentQuarter);
+  const entries=[];
+  for(let classIndex=0;classIndex<=currentClassIndex;classIndex++){
+    const classId=classOrder[classIndex];
+    const quarters=classIndex===currentClassIndex?quarterOrder.slice(0,currentQuarterIndex):quarterOrder;
+    for(const quarter of quarters){
+      const quarterData=CLASSES[classId].quarters[quarter];
+      if(!quarterData)continue;
+      const subjectIndex=quarterData.subjects.indexOf(subject);
+      if(subjectIndex<0)continue;
+      const quarterStudent=quarterData.students.find(item=>item.name===student.name);
+      if(!quarterStudent)continue;
+      const grade=quarterStudent.grades[subjectIndex];
+      if(DEFICITS.has(grade))entries.push({classId,quarter,grade});
+    }
+  }
+  if(entries.length===0||!DEFICITS.has(currentGrade))return "";
+  const groups=[];
+  for(const entry of entries){
+    let group=groups.find(item=>item.classId===entry.classId);
+    if(!group){group={classId:entry.classId,entries:[]};groups.push(group)}
+    group.entries.push(`${entry.quarter}:${entry.grade}`);
+  }
+  return groups.map(group=>{
+    const classCode=CLASSES[group.classId].label.replace(/^0/,"").replace("/","");
+    return `${classCode} (${group.entries.join(" / ")})`;
+  }).join(" / ");
+}
+function renderStudent(index){
+  const data=currentData(),student=data.students[index];
+  if(!student)return;
+  document.getElementById("studentName").textContent=student.name;
+  const deficitCount=student.grades.filter(grade=>DEFICITS.has(grade)).length;
+  const summary=document.getElementById("summary");
+  summary.textContent='('+(deficitCount===0?"Keine Defizite":deficitCount===1?"1 Defizit":`${deficitCount} Defizite`)+')';
+  summary.classList.toggle("has-deficit",deficitCount>0);
+  document.getElementById("grades").innerHTML=data.subjects.map((subject,subjectIndex)=>{
+    const grade=student.grades[subjectIndex],value=grade||"–",label=grade||"kein Eintrag";
+    const history=deficitHistory(student,subject);
+    const sizeClass=subject.includes(" ")||subject.length>6?" very-long-subject":subject.length>3||subject==="FSG"?" long-subject":"";
+    const gradeFeld=qnEditModus
+      ?`<select class="grade-edit" data-fach="${subjectIndex}" aria-label="Note ändern für ${escapeHTML(subject)}">${QN_NOTEN_OPTIONEN.map(n=>`<option value="${n}"${n===grade?" selected":""}>${n||"–"}</option>`).join("")}</select>`
+      :`<span class="grade ${gradeClass(grade)}" aria-label="${escapeHTML(label)}">${escapeHTML(value)}</span>`;
+    return `<div class="grade-cell${sizeClass}${history?" has-history":""}"><span class="subject" aria-label="${escapeHTML(subject)}">${subjectHTML(subject)}</span>${gradeFeld}${history?`<span class="deficit-history">${escapeHTML(history)}</span>`:""}</div>`;
+  }).join("");
+  if(qnEditModus){
+    document.querySelectorAll("#grades .grade-edit").forEach(sel=>{
+      sel.addEventListener("change",()=>{
+        student.grades[Number(sel.dataset.fach)]=sel.value;
+        document.getElementById('qnSpeichernIcon').classList.add('qn-wackelt');
+        document.getElementById('qnAbbrechen').classList.add('qn-wackelt');
+        qnSpeichern();
+        renderStudent(Number(studentSelect.value));
+      });
+    });
+  }
+}
+classSelect.addEventListener("change",()=>{
+  currentClass=classSelect.value;
+  if(!CLASSES[currentClass].quarters[currentQuarter])currentQuarter="Q1";
+  updateHeader();fillStudents();renderStudent(Number(studentSelect.value));
+});
+studentSelect.addEventListener("change",()=>renderStudent(Number(studentSelect.value)));
+quarterButtons.forEach(button=>button.addEventListener("click",()=>{
+  if(button.disabled)return;
+  currentQuarter=button.dataset.quarter;
+  updateHeader();fillStudents();renderStudent(Number(studentSelect.value));
+}));
+updateHeader();fillStudents();renderStudent(0);
+
+
+/* ================= Quartalsnoten: PDF-Upload und automatische Erkennung =================
+   Dateiname bitte wie folgt waehlen:  Q1_6C.pdf, Q2_6C.pdf, Q3_5C.pdf ...              */
+function qnStatusSetzen(text, fehler){
+  const s = document.getElementById('qnPdfStatus');
+  if (!s) return;
+  s.textContent = text;
+  s.style.color = fehler ? '#c92a2a' : '';
+}
+function qnSpeichern(){
+  try{ localStorage.setItem('logbuch-quartalsnoten-v1', JSON.stringify(CLASSES)); }catch(e){}
+}
+function qnKlassenAuffrischen(){
+  classSelect.innerHTML = '';
+  Object.keys(CLASSES).forEach(k => {
+    const o = document.createElement('option');
+    o.value = k;
+    o.textContent = CLASSES[k].label || k;
+    classSelect.appendChild(o);
+  });
+}
+
+async function qnPdfEinlesen(file){
+  if (!window.pdfjsLib) throw new Error('PDF-Bibliothek nicht geladen (Internet pruefen).');
+  const data = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({data: data}).promise;
+  const roh = [];
+  for (let p = 1; p <= pdf.numPages; p++){
+    const page = await pdf.getPage(p);
+    const tc = await page.getTextContent();
+    tc.items.forEach(it => {
+      const t = (it.str || '').trim();
+      if (!t) return;
+      roh.push({str: t, x: it.transform[4], w: it.width || (t.length * 5), y: it.transform[5], page: p});
+    });
+  }
+  if (!roh.length) throw new Error('Kein lesbarer Text gefunden (scannte PDF?).');
+
+  roh.sort((a,b) => a.page - b.page || b.y - a.y || a.x - b.x);
+  const zeilen = [];
+  for (const it of roh){
+    let z = zeilen.find(z => z.page === it.page && Math.abs(z.y - it.y) <= 3);
+    if (!z){ z = {page: it.page, y: it.y, zellen: []}; zeilen.push(z); }
+    z.zellen.push(it);
+  }
+
+  function zusammenfuehren(zellen, maxLuecke){
+    const out = [];
+    for (const it of zellen){
+      const last = out[out.length - 1];
+      const luecke = it.x - (last.x + last.w);
+      if (last && luecke <= maxLuecke){
+        last.str += (luecke > 1.5 ? ' ' : '') + it.str;
+        last.w = (it.x + it.w) - last.x;
+      } else {
+        out.push({str: it.str, x: it.x, w: it.w});
+      }
+    }
+    return out;
+  }
+
+  const NOTEN_RX = /^(?:[1-6]\s?[+\-−–]?|[EN]?\s?[1-6]|NB|NT|X)$/i;
+  const normNote = t => t.replace(/\s+/g, '').replace(/[−–]/g, '-').toUpperCase();
+
+  let fachZeile = null, fachZahl = 0;
+  for (const z of zeilen.slice(0, 40)){
+    const zellen = zusammenfuehren(z.zellen.slice().sort((a,b) => a.x - b.x), 6);
+    if (zellen.some(zz => zz.str.includes(','))) continue;
+    const treffer = zellen.filter(zz => /^[A-ZÄÖÜ][A-ZÄÖÜa-z0-9 ]{0,11}$/.test(zz.str) && !NOTEN_RX.test(zz.str));
+    if (treffer.length > fachZahl){ fachZahl = treffer.length; fachZeile = zellen; }
+  }
+  if (!fachZeile || fachZahl < 5) throw new Error('Fachzeile nicht erkannt.');
+  const subjects = fachZeile.map(zz => zz.str.trim());
+  const spaltenX = fachZeile.map(zz => zz.x + zz.w / 2);
+
+  const students = [];
+  for (const z of zeilen){
+    const zellen = zusammenfuehren(z.zellen.slice().sort((a,b) => a.x - b.x), 2.5);
+    if (zellen.length < 4) continue;
+    let nameEnde = -1;
+    for (let i = 0; i < Math.min(4, zellen.length); i++){
+      if (zellen[i].str.includes(',')){ nameEnde = i; break; }
+    }
+    if (nameEnde < 0) continue;
+    const notenZellen = zellen.slice(nameEnde + 1).filter(zz => NOTEN_RX.test(zz.str.trim()));
+    if (notenZellen.length < 3) continue;
+    const name = zellen.slice(0, nameEnde + 1).map(zz => zz.str).join(' ').replace(/\s+/g, ' ').trim();
+    if (!name || students.some(s => s.name === name)) continue;
+    const grades = new Array(subjects.length).fill('');
+    for (const nz of notenZellen){
+      const cx = nz.x + nz.w / 2;
+      let beste = 0, besterAbstand = Infinity;
+      spaltenX.forEach((sx, i) => {
+        const d = Math.abs(sx - cx);
+        if (d < besterAbstand){ besterAbstand = d; beste = i; }
+      });
+      if (besterAbstand <= (spaltenX[1] - spaltenX[0]) / 2 + 6){
+        if (grades[beste] === '') grades[beste] = normNote(nz.str);
+      }
+    }
+    students.push({name: name, grades: grades});
+  }
+  if (!students.length) throw new Error('Keine Schuelerzeilen erkannt.');
+
+  const q = (file.name.match(/Q\s?([1-4])/i) || [])[1];
+  const kls = (file.name.match(/(0[5-9]|1[0-3]|[5-9])\s*[Cc]/i) || [])[1];
+  if (!q || !kls) throw new Error('Bitte Dateiname wie "Q1_6C.pdf" waehlen (Quartal + Klasse).');
+  const stufe = parseInt(kls, 10);
+  const classId = 'class' + stufe;
+  const label = String(stufe) + 'C';
+
+  CLASSES[classId] = CLASSES[classId] || {label: label, quarters: {}};
+  CLASSES[classId].label = label;
+  CLASSES[classId].quarters['Q' + q] = {subjects: subjects, students: students};
+  qnSpeichern();
+  return {label: label, quarter: 'Q' + q, students: students.length, faecher: subjects.length};
+}
+
+document.getElementById('btnQnPdf').addEventListener('click', () => document.getElementById('qnPdfInput').click());
+document.getElementById('qnPdfInput').addEventListener('change', async e => {
+  const dateien = [...e.target.files];
+  if (!dateien.length) return;
+  if (!window.pdfjsLib){ qnStatusSetzen('PDF-Bibliothek nicht geladen – bitte Internet pruefen und Seite neu laden.', true); return; }
+  for (const d of dateien){
+    qnStatusSetzen('Lese „' + d.name + '" …');
+    try {
+      const info = await qnPdfEinlesen(d);
+      qnStatusSetzen('✓ „' + d.name + '": ' + info.students + ' Schüler, ' + info.faecher + ' Fächer (' + info.label + ' · ' + info.quarter + ') gespeichert.');
+    } catch (err){
+      qnStatusSetzen('✗ „' + d.name + '": ' + err.message, true);
+    }
+  }
+  qnKlassenAuffrischen();
+  qnAktuellSetzen();
+  classSelect.value = currentClass;
+  updateHeader(); fillStudents(); renderStudent(0);
+  qnHinweisSetzen();
+  e.target.value = '';
+});
+
+
+/* Aktuelle Klasse/Quartal = die Daten mit den meisten erfassten Quartalen (bei Gleichstand hoechste Stufe) */
+function qnAktuellSetzen(){
+  const klassen=Object.keys(CLASSES).sort();
+  let besteKlasse=klassen[klassen.length-1]||'class6',besteQuartale=[];
+  for(let i=klassen.length-1;i>=0;i--){
+    const qs=Object.keys(CLASSES[klassen[i]].quarters||{}).sort();
+    if(qs.length){besteKlasse=klassen[i];besteQuartale=qs;break;}
+  }
+  currentClass=besteKlasse;
+  currentQuarter=besteQuartale[besteQuartale.length-1]||'Q1';
+}
+
+/* Hinweis, welche PDF-Datei als Naechstes hochzuladen ist */
+function qnHinweisSetzen(){
+  const qs=['Q1','Q2','Q3','Q4'];
+  const klassen=Object.keys(CLASSES).sort();
+  for(const k of klassen){
+    const vorhanden=Object.keys(CLASSES[k].quarters||{});
+    for(const q of qs){
+      if(vorhanden.indexOf(q)===-1){
+        const stufe=k.replace('class','');
+        qnStatusSetzen('➡️ Als Nächstes bitte laden: '+q+'_'+stufe+'C.pdf');
+        qnPdfButtonSetzen(q+'_'+stufe+'C');
+        return;
+      }
+    }
+  }
+  qnStatusSetzen('✓ Alle Quartale von 5C und 6C sind erfasst.');
+  qnPdfButtonSetzen('');
+}
+function qnPdfButtonSetzen(name){
+  const btn=document.getElementById('btnQnPdf');
+  if(name){btn.textContent='📄 '+name+' laden';btn.classList.add('qn-pdf-blink');}
+  else{btn.textContent='📄 PDF laden';btn.classList.remove('qn-pdf-blink');}
+}
+
+/* PIN-geschuetzte Notenaenderung: Button → PIN-Feld → Werkzeuge ✏️ 💾 */
+let qnFreigegeben=false;
+document.getElementById('btnQnNotenAendern').addEventListener('click',()=>{
+  const box=document.getElementById('qnPinBox');
+  box.classList.remove('versteckt');
+  document.getElementById('qnPin').focus();
+});
+const qnPinEl=document.getElementById('qnPin');
+qnPinEl.addEventListener('input',()=>{
+  qnPinEl.value=qnPinEl.value.replace(/\D/g,'').slice(0,4);
+  document.getElementById('qnPinFehler').textContent='';
+});
+qnPinEl.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  if(qnPinEl.value==='1971'){
+    qnFreigegeben=true;
+    qnPinEl.classList.add('feld-ok');
+    document.getElementById('qnPinFehler').textContent='';
+    document.getElementById('qnWerkzeuge').classList.remove('versteckt');
+  } else {
+    qnFreigegeben=false;
+    qnPinEl.classList.remove('feld-ok');
+    document.getElementById('qnWerkzeuge').classList.add('versteckt');
+    document.getElementById('qnPinFehler').textContent='🚫 Du bist nicht berechtigt, auf diesen Bereich zuzugreifen.';
+    qnPinEl.select();
+  }
+});
+
+/* ✏️: Noten wackeln dezent und sind überschreibbar */
+document.getElementById('qnStift').addEventListener('click',()=>{
+  if(!qnFreigegeben)return;
+  const stu=currentData().students[Number(studentSelect.value)];
+  qnNotenSnapshot=stu?stu.grades.slice():null;
+  qnEditModus=true;
+  document.getElementById('qnSpeichernIcon').classList.remove('qn-wackelt');
+  document.getElementById('qnAbbrechen').classList.remove('qn-wackelt');
+  renderStudent(Number(studentSelect.value));
+});
+
+/* 💾: geänderte Noten 3 s aufblinken (25 % größer), dann speichern */
+document.getElementById('qnSpeichernIcon').addEventListener('click',()=>{
+  if(!qnEditModus)return;
+  const data=currentData(),student=data.students[Number(studentSelect.value)];
+  const geaendert=[];
+  document.querySelectorAll('#grades .grade-edit').forEach(sel=>{
+    const i=Number(sel.dataset.fach);
+    const original=qnNotenSnapshot?qnNotenSnapshot[i]:student.grades[i];
+    if(original!==sel.value){student.grades[i]=sel.value;geaendert.push(i);}
+  });
+  (async()=>{
+    const anzahl = await qnNotenaenderungenZumServer(student.name, geaendert.map(i => ({fachIndex: i, note: student.grades[i]})));
+    if (anzahl > 0) qnStatusSetzen('💾 ' + anzahl + ' Notenänderung' + (anzahl===1 ? '' : 'en') + ' im Google Sheet gespeichert (vorhandene überschrieben).');
+    else qnStatusSetzen('⚠️ Speichern fehlgeschlagen – bitte erneut auf 💾 tippen.', true);
+  })();
+  document.getElementById('qnSpeichernIcon').classList.remove('qn-wackelt');
+  document.getElementById('qnAbbrechen').classList.remove('qn-wackelt');
+  qnEditModus=false;
+  renderStudent(Number(studentSelect.value));
+  const alleZellen=document.querySelectorAll('#grades .grade-cell');
+  geaendert.forEach(i=>{
+    const zelle=alleZellen[i];
+    if(zelle)zelle.classList.add('zelle-blitz');
+  });
+  setTimeout(()=>{
+    qnSpeichern();
+    renderStudent(Number(studentSelect.value));
+    qnHinweisSetzen();
+  },2100);
+});
+document.getElementById('qnAbbrechen').addEventListener('click',()=>{
+  if(!qnEditModus)return;
+  const stu=currentData().students[Number(studentSelect.value)];
+  if(stu&&qnNotenSnapshot){qnNotenSnapshot.forEach((g,i)=>{stu.grades[i]=g;});qnSpeichern();}
+  qnNotenSnapshot=null;
+  document.getElementById('qnSpeichernIcon').classList.remove('qn-wackelt');
+  document.getElementById('qnAbbrechen').classList.remove('qn-wackelt');
+  qnEditModus=false;
+  renderStudent(Number(studentSelect.value));
+});
+
+/* 🖨️: Quartalsnoten aller Schüler (Klasse/Quartal) für DIN A4 vorbereiten */
+document.getElementById('qnDrucken').addEventListener('click',()=>{
+  const data=currentData();
+  const box=document.getElementById('qnDruckBereich');
+  box.innerHTML='';
+  data.students.forEach(stu=>{
+    const dc=stu.grades.filter(g=>DEFICITS.has(g)).length;
+    const defTxt=dc===0?'(Keine Defizite)':dc===1?'(1 Defizit)':'('+dc+' Defizite)';
+    const bl=document.createElement('div');
+    bl.className='qn-druck-schueler';
+    bl.innerHTML='<div class="qn-druck-name">'+escapeHTML(stu.name)+'<span class="qn-druck-def'+(dc>0?' qn-druck-def-rot':'')+'">'+defTxt+'</span></div>'
+      +'<div class="qn-druck-grid">'+data.subjects.map((s,si)=>{
+        const g=stu.grades[si]||'–';
+        return '<div class="qn-druck-zelle"><span class="qn-druck-fach">'+escapeHTML(s)+'</span><span class="qn-druck-note '+gradeClass(g)+'">'+escapeHTML(g)+'</span></div>';
+      }).join('')+'</div>';
+    box.appendChild(bl);
+  });
+  document.documentElement.classList.add('qn-druckmodus');
+  window.print();
+});
+window.addEventListener('afterprint',()=>{document.documentElement.classList.remove('qn-druckmodus');});
+
+
+/* --- Quartalsnoten: Noteaenderungen mit dem Google Sheet synchronisieren --- */
+/* Bei mehreren Aenderungen zum selben Fach/Schueler/Quartal zaehlt nur die LETZTE. */
+async function qnNotenaenderungenVomServer(){
+  try{
+    const res = await fetch(SCRIPT_URL + '?aktion=notenAenderungenLesen');
+    const daten = JSON.parse(await res.text());
+    if (!daten || !daten.ok || !Array.isArray(daten.aenderungen)) return;
+    const letzte = {};
+    daten.aenderungen.forEach(a => {
+      const cid = 'class' + parseInt(a.klasse, 10);
+      const q = CLASSES[cid] && CLASSES[cid].quarters[a.quartal];
+      if (!q) return;
+      const stu = q.students.find(s => s.name === a.schueler);
+      if (!stu) return;
+      const fi = parseInt(a.fachIndex, 10);
+      if (isNaN(fi) || fi < 0 || fi >= q.subjects.length) return;
+      letzte[cid + '|' + a.quartal + '|' + a.schueler + '|' + fi] = {
+        cid: cid, quartal: a.quartal, schueler: a.schueler, fi: fi, note: String(a.note || '')
+      };
+    });
+    let uebernommen = 0;
+    Object.keys(letzte).forEach(k => {
+      const e = letzte[k];
+      const stu = CLASSES[e.cid].quarters[e.quartal].students.find(s => s.name === e.schueler);
+      if (stu && stu.grades[e.fi] !== e.note){ stu.grades[e.fi] = e.note; uebernommen++; }
+    });
+    if (uebernommen > 0){
+      qnSpeichern();
+      if (qnAktiv){ updateHeader(); fillStudents(); renderStudent(Number(studentSelect.value)); }
+      qnStatusSetzen('\uD83D\uDD01 ' + uebernommen + (uebernommen === 1 ? ' Note\u00e4nderung' : ' Note\u00e4nderungen') + ' aus dem Google Sheet \u00fcbernommen (jeweils die letzte).');
+    }
+  }catch(err){}
+}
+/* Sendet ALLE Änderungen eines Schülers in EINEM Request. Server überschreibt vorhandene Werte. */
+async function qnNotenaenderungenZumServer(schueler, aenderungen){
+  const stufe = String(CLASSES[currentClass].label).replace(/[^0-9]/g, '');
+  const url = SCRIPT_URL + '?aktion=notenAenderungenSpeichern&pin=' + encodeURIComponent(PASSWORT_SB)
+    + '&klasse=' + encodeURIComponent(stufe)
+    + '&quartal=' + encodeURIComponent(currentQuarter)
+    + '&schueler=' + encodeURIComponent(schueler)
+    + '&daten=' + encodeURIComponent(JSON.stringify(aenderungen));
+  for (let versuch = 0; versuch < 3; versuch++){
+    try {
+      const res = await fetch(url);
+      const txt = await res.text();
+      const m = txt.match(/"gespeichert":(\d+)/);
+      if (m) return parseInt(m[1], 10);
+    } catch(e){}
+    await new Promise(r => setTimeout(r, 500));
+  }
+  return 0;
+}
+
+qnKlassenAuffrischen();
+qnAktuellSetzen();
+classSelect.value = currentClass;
+updateHeader(); fillStudents(); renderStudent(0);
+qnHinweisSetzen();
+qnNotenaenderungenVomServer();
+
 document.getElementById('logoTopLeft').src = document.querySelector('link[rel="icon"]').href;
 startThemenAuswahl();
 aktualisiereFusszeile();
